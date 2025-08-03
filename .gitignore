@@ -1,0 +1,6 @@
+# lock files
+pnpm-lock.yaml
+package-lock.json
+
+# dependencies
+node_modules/
