@@ -5,7 +5,7 @@ import os from "os";
 import fs from "fs";
 import resizeImg from "resize-img";
 
-const isDev = process.env.NODE_ENV !== "production";
+const isDev = process.env.NODE_ENV == "development";
 const isMac = process.platform === "darwin";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 

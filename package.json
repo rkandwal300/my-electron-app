@@ -8,14 +8,50 @@
   "scripts": {
     "start": "electron .",
     "dev": "npx electronmon .",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux",
+    "build": "electron-builder --publish never"
+  },
+  "build": {
+    "appId": "com.rkandwal300.imageresizer",
+    "productName": "ImageResizer",
+    "directories": {
+      "buildResources": "assets",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
   },
   "keywords": [],
   "author": "Rahul Kandwal",
   "license": "ISC",
   "packageManager": "pnpm@10.11.1",
   "devDependencies": {
-    "electron": "^37.2.5"
+    "electron": "^37.2.5",
+    "electron-builder": "^26.0.12"
   },
   "dependencies": {
     "resize-img": "^2.0.0",
